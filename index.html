@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyWize — Personal Finance Tracker</title>
+    <!-- Meta: SEO and social -->
+    <meta name="description" content="Dark, minimalist personal finance tracker crafted in South Africa. Log expenses, track budgets, and visualize categories with a premium look." />
+    <meta property="og:title" content="MoneyWize – Personal Finance Tracker" />
+    <meta property="og:description" content="Track budgets and expenses in a sleek, dark UI. Crafted in South Africa." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MoneyWize – Personal Finance Tracker" />
+    <meta name="twitter:description" content="Track budgets and expenses in a sleek, dark UI. Crafted in South Africa." />
+    <!-- PWA & Theme -->
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="manifest" href="manifest.json" />
+    <!-- Simple SVG favicon (gold MW monogram) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd65b'/%3E%3Cstop offset='1' stop-color='%23cda434'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Inter, system-ui, sans-serif' font-size='26' font-weight='700' fill='%230b0f14'%3EMW%3C/text%3E%3C/svg%3E" />
+    <!-- Content Security Policy (allow self and Google Fonts) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self';" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="app">
+      <nav class="nav" aria-label="Primary">
+        <div class="nav-left">
+          <a href="#overview" class="brand-mini">MoneyWize</a>
+          <div class="nav-links">
+            <a href="#overview" class="nav-link">Dashboard</a>
+            <a href="#add-expense" class="nav-link">Add Expense</a>
+            <a href="#history" class="nav-link">History</a>
+            <a href="#categories" class="nav-link">Categories</a>
+          </div>
+        </div>
+      </nav>
+
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand-badge">MW</div>
+          <h1 class="brand-word">MoneyWize</h1>
+        </div>
+        <p class="subtitle">A sophisticated personal finance tracker</p>
+      </header>
+
+      <!-- Site details: About, Features, Privacy, Accessibility, Contact -->
+      <section id="site-info" class="info-grid">
+        <div class="card">
+          <div class="card-header"><h2>About MoneyWize</h2></div>
+          <p>
+            MoneyWize helps you see, control, and optimize your spending. It’s minimal, fast,
+            and private — built for clarity on a modern dark interface.
+          </p>
+          <p class="label">Crafted in South Africa 🇿🇦</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Key Features</h2></div>
+          <ul class="feature-list">
+            <li>Dashboard totals and progress bar with smart color states</li>
+            <li>Quick expense logging with description, amount, category, date</li>
+            <li>Transaction history with delete per entry</li>
+            <li>Category breakdown with visual bars</li>
+            <li>Local storage persistence — your data stays on your device</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Data & Privacy</h2></div>
+          <p>
+            MoneyWize stores your budget and transactions using your browser’s localStorage.
+            No cloud sync, no external servers. Clear your data anytime.
+          </p>
+          <div class="actions-row">
+            <button id="clearDataBtn" class="btn btn-danger">Clear All Data</button>
+            <button id="exportDataBtn" class="btn">Export JSON</button>
+            <button id="importDataBtn" class="btn">Import JSON</button>
+            <input type="file" id="importFileInput" accept="application/json" hidden />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Accessibility & Support</h2></div>
+          <p class="label">Designed for readability, keyboard use, and low-glare viewing.</p>
+          <details>
+            <summary>Tips</summary>
+            <p>Use tab to navigate inputs, Enter to submit, and hover states for clear feedback.</p>
+          </details>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Contact & Social</h2></div>
+          <p>Questions or ideas? Reach out: <a href="mailto:hello@moneywize.app">hello@moneywize.app</a></p>
+          <div class="social-row" aria-label="Social Links">
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link" aria-label="X/Twitter">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18.243 2H21l-6.743 7.707L22 22h-6.4l-5.01-6.616L4.4 22H2l7.31-8.359L2 2h6.4l4.488 5.958L18.243 2Zm-1.12 18h2.11L8.13 4H6.02l11.103 16Z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm6.5-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 9H16l.5-3h-3V4.5c0-.83.17-1.5 1.5-1.5H16V0h-2c-2.33 0-3.5 1.67-3.5 4.5V6H8v3h2.5v9H13.5V9Z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5Zm.02 5.999H2V22h3V9.499ZM9 9h2.857v1.711h.041c.398-.753 1.37-1.543 2.82-1.543C17.8 9.167 20 10.91 20 14.38V22h-3v-6.167c0-1.473-.026-3.364-2.05-3.364-2.052 0-2.366 1.6-2.366 3.256V22H9V9Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="budget" class="card budget-card" aria-label="Budget Controls">
+        <div class="budget-row">
+          <label for="budgetInput" class="label">Total Budget</label>
+          <div class="budget-input-wrap">
+            <input type="number" id="budgetInput" min="0" step="0.01" placeholder="Enter your budget" />
+            <button id="setBudgetBtn" class="btn">Set Budget</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="overview" class="dashboard card" aria-label="Dashboard Overview">
+        <div class="stat">
+          <span class="stat-label">Total Budget</span>
+          <span id="totalBudget" class="stat-value" aria-live="polite">$0.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Spent</span>
+          <span id="totalSpent" class="stat-value" aria-live="polite">$0.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Remaining Balance</span>
+          <span id="remainingBalance" class="stat-value" aria-live="polite">$0.00</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div id="progressBar" class="progress-bar-fill" style="width:0%"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="usagePercent">0% used</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="add-expense" class="card" aria-label="Add Expense">
+        <form id="expenseForm" class="form-grid" autocomplete="off">
+          <div class="form-field">
+            <label for="description" class="label">Description</label>
+            <input type="text" id="description" placeholder="Groceries, Netflix" required />
+          </div>
+          <div class="form-field">
+            <label for="amount" class="label">Amount</label>
+            <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-field">
+            <label for="category" class="label">Category</label>
+            <select id="category" required>
+              <option value="Food">Food</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Transport">Transport</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="date" class="label">Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Add Expense</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid-two">
+        <div id="history" class="card" aria-label="Transaction History">
+          <div class="card-header">
+            <h2>Transaction History</h2>
+          </div>
+          <div class="table">
+            <div class="table-header">
+              <div>Description</div>
+              <div>Category</div>
+              <div>Amount</div>
+              <div>Date</div>
+              <div></div>
+            </div>
+            <div id="transactionsList" class="table-body"></div>
+          </div>
+        </div>
+        <div id="categories" class="card" aria-label="Category Breakdown">
+          <div class="card-header">
+            <h2>Category Breakdown</h2>
+          </div>
+          <div id="categoryBreakdown" class="category-list"></div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p>MoneyWize © <span id="year"></span></p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>

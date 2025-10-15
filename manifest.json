@@ -1,0 +1,10 @@
+{
+  "name": "MoneyWize — Personal Finance Tracker",
+  "short_name": "MoneyWize",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#0b0f14",
+  "description": "Dark, minimalist personal finance tracker crafted in South Africa.",
+  "icons": []
+}
